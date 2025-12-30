@@ -5,5 +5,17 @@ edition = "2024"
 build = "build.rs"
 
 [dependencies]
-uefi = "0.36.1"
+uefi = { version = "0.36.1", default-features = false, features = ["alloc", "global_allocator"] }
+smoltcp = { version = "0.12", default-features = false, features = ["proto-ipv4","socket-dhcpv4"] }
+smoltcp-uefi = { path = "../smoltcp-uefi" }
+heapless = "0.9.2"
+qrcodegen = "1.8"
 
+#[patch.crates-io]
+#uefi = { version = "0.36.1", package = "uefi", features = ["alloc"] }
+
+[profile.dev]
+debug = true
+
+[profile.release]
+debug = true
