@@ -1,0 +1,67 @@
+# ==============================
+# Rust / Cargo
+# ==============================
+/target/
+/**/target/
+Cargo.lock
+
+# Incremental & build artifacts
+**/incremental/
+**/*.d
+**/*.rlib
+**/*.rmeta
+**/*.pdb
+**/*.o
+**/*.so
+**/*.bin
+
+# ==============================
+# UEFI / OS Dev Artifacts
+# ==============================
+
+# Generated disk images
+usb.img
+*.img
+
+# QEMU temporary files
+*.qcow2
+*.raw
+
+# UEFI NVRAM (runtime-generated)
+qemu-testing/esp/NvVars/
+qemu-testing/OVMF_VARS.fd
+
+# ==============================
+# QEMU / Firmware
+# ==============================
+
+# If you ever regenerate or copy firmware locally
+*.fd
+
+# ==============================
+# Logs & temp files
+# ==============================
+*.log
+*.tmp
+
+# ==============================
+# Editor / OS junk
+# ==============================
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ==============================
+# Safety: never ignore source
+# ==============================
+!build.rs
+!make_usb_image.sh
+!qemu-testing/runtest.sh
+!src/**
+!Cargo.toml
+!rust-toolchain.toml
+qemu-testing/esp/EFI/BOOT/BOOTX64.EFI
+qemu-testing/esp/NvVars
